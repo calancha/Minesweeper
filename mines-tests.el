@@ -2,7 +2,8 @@
 
 ;; Copyright (C) 2017 Free Software Foundation, Inc.
 
-;; Author: Tino Calancha <tino.calancha@gmail.com>,
+;; Author: Tino Calancha <tino.calancha@gmail.com>
+;;         gemmaro <gemmaro.dev@gmail.com>
 ;; Keywords:
 
 ;; This file is part of GNU Emacs.
@@ -125,7 +126,7 @@
                       (- (* (1- mines-number-rows) mines-number-cols) 2))
                 (mines-get-neighbours (1-  mines-number-cells)))))
 
-(ert-deftest mines-test-neighbours ()
+(ert-deftest mines-test-flag ()
   (mines)
   (let ((buf (get-buffer "*Mines*")))
     (with-current-buffer buf
@@ -232,7 +233,7 @@
 (ert-deftest mines-test-read-multiple-choice ()
   (if (> emacs-major-version 25)
       (dolist (char '(?e ?m ?h ??))
-        (cl-letf* (((symbol-function #'read-char) (lambda () char))
+        (cl-letf* (((symbol-function #'read-event) (lambda () char))
                    (str (cdr (assoc char '((?e . "Easy") (?m . "Medium") (?h . "Hard") (?? . "Help"))))))
           (should (equal (list char str)
                          (read-multiple-choice "Choose level "
