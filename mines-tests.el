@@ -233,7 +233,7 @@
 (ert-deftest mines-test-read-multiple-choice ()
   (if (> emacs-major-version 25)
       (dolist (char '(?e ?m ?h ??))
-        (cl-letf* (((symbol-function #'read-char) (lambda () char))
+        (cl-letf* (((symbol-function #'read-event) (lambda () char))
                    (str (cdr (assoc char '((?e . "Easy") (?m . "Medium") (?h . "Hard") (?? . "Help"))))))
           (should (equal (list char str)
                          (read-multiple-choice "Choose level "
